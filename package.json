@@ -1,1 +1,14 @@
 
+{
+  "name": "teacher-web-api",
+  "version": "1.0.0",
+  "description": "Teacher web API service",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
+
