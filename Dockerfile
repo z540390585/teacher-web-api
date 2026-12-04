@@ -1,15 +1,22 @@
 
-FROM node:20-alpine
+const express = require('express');
 
-WORKDIR /app
+const app = express();
+app.use(express.json());
 
-COPY package*.json ./
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'Teacher Web API is running'
+  });
+});
 
-RUN npm install --production
+app.get('/health', (req, res) => {
+  res.status(200).send('OK');
+});
 
-COPY . .
+const PORT = process.env.PORT || 80;
 
-EXPOSE 80
-
-CMD ["npm", "start"]
-
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Teacher Web API running on port ${PORT}`);
+});
